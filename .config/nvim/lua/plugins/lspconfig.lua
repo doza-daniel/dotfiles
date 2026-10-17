@@ -7,7 +7,13 @@ local servers = {
   jedi_language_server = {},
   vtsls = {},
   eslint = {},
-  zls = {},
+  zls = {
+    settings = {
+      zls = {
+        enable_argument_placeholders = false,
+      },
+    },
+  },
 }
 
 local tools = {
@@ -48,7 +54,7 @@ return {
 
         -- Enable auto-completion.
         if client:supports_method('textDocument/completion') then
-          vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+          vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = vim.bo.filetype ~= "zig" })
         end
 
         -- Auto-format ("lint") on save.
