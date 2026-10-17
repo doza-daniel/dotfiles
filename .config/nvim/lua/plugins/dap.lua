@@ -4,6 +4,9 @@ return {
     lazy = true,
     -- Copied from LazyVim/lua/lazyvim/plugins/extras/dap/core.lua and
     -- modified.
+    config = function()
+      vim.fn.sign_define("DapBreakpoint", { text = "🔴" })
+    end,
     keys = {
       {
         "<leader>db",
@@ -30,7 +33,22 @@ return {
       },
       {
         "<Right>",
+        function() require("dap").step_in() end,
+        desc = "Step over"
+      },
+      {
+        "<Down>",
         function() require("dap").step_over() end,
+        desc = "Step over"
+      },
+      {
+        "<Up>",
+        function() require("dap").step_out() end,
+        desc = "Step over"
+      },
+      {
+        "<Left>",
+        function() require("dap").step_back() end,
         desc = "Step over"
       },
     },
