@@ -83,9 +83,4 @@ alias g="git"
 alias f="vifm"
 alias dotf="cd $HOME/dotfiles"
 
-export FZF_DEFAULT_OPTS=" \
---color=bg:-1,spinner:#F5E0DC,hl:#F38BA8 \
---color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
---color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
---color=selected-bg:#45475A \
---color=border:#6C7086,label:#CDD6F4"
+export FZF_DEFAULT_OPTS="--color=bg:-1,fg:-1,bg+:7,fg+:-1,hl:3,hl+:3,info:7,prompt:4,pointer:5,marker:6,spinner:6,header:8"

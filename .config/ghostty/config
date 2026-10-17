@@ -1,5 +1,5 @@
-theme = Dracula
-font-family = Noto Sans Mono
+theme = Catppuccin Mocha
+font-family = DejaVu Sans Mono
 font-size = 14
 window-decoration = server
 app-notifications = no-clipboard-copy,config-reload
