@@ -7,6 +7,7 @@ local super = "SUPER"
 local shift = "SHIFT"
 local enter = "RETURN"
 local space = "SPACE"
+local ctrl = "CONTROL"
 local alt = "ALT"
 local lclick = "mouse:272"
 local rclick = "mouse:273"
@@ -90,6 +91,10 @@ hl.config {
     disable_hyprland_logo = true,
     disable_splash_rendering = true,
   },
+  ecosystem = {
+    no_donation_nag = true,
+    no_update_news = true,
+  }
 }
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
@@ -122,6 +127,9 @@ hl.bind(cat(super, "G"), function()
   })
   updateSmartBorders()
 end)
+
+hl.bind(cat(super, "B"), hl.dsp.exec_cmd("noctalia msg bar-toggle"))
+hl.bind(cat(super, ctrl, "q"), hl.dsp.exec_cmd("noctalia msg session lock"))
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
